@@ -23,6 +23,4 @@ The catalogue shows what was available in this dataset. To assess audience deman
 2. Place the original `netflix_titles.csv` beside the notebook. The CSV is not bundled.
 3. Launch `jupyter notebook`, open `analysis.ipynb` and run the cells in order.
 
-## Credit
 
-Ashvin Kumar adapted this notebook from a GitHub project. The supplied notebook does not identify the original repository.
