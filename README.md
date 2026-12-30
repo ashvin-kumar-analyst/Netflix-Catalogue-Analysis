@@ -3,9 +3,8 @@
 Ashvin Kumar · Python and Jupyter
 
 - **[Explore the full Python project](Ashvin_Kumar_Netflix.ipynb)** — title-level data cleaning, charts and recommendations. The saved results are visible online. To rerun this notebook, place `netflix_titles.csv` in the working directory.
-- **[Compare release years and catalogue additions](analysis.ipynb)** — a shorter analysis with built-in summary counts. This notebook runs without the CSV.
 
-**2018 was the most common release year, but Netflix added the most titles in 2019.** These figures answer different questions. A film released in 2018 and added to Netflix in 2019 appears in both counts. The [side-by-side charts](analysis.ipynb) show how the two timelines differ across the same six years.
+**2018 was the most common release year, but Netflix added the most titles in 2019.** These figures answer different questions. A film released in 2018 and added to Netflix in 2019 appears in both counts. The [notebook](Ashvin_Kumar_Netflix.ipynb) examines release years and catalogue additions separately.
 
 This project examines a historical snapshot of **8,807 titles**. It looks at the mix of movies and TV shows, when titles joined the catalogue, and which genres, countries and ratings appear most often.
 
@@ -30,7 +29,7 @@ Of the 8,797 titles with a recorded addition date, **5,544 (63.0%)** joined betw
 | 2019 | 2,016 | +367 |
 | 2020 | 1,879 | −137 |
 
-Additions fell **6.8%** from 2019 to 2020. This describes the titles present in the snapshot. The dataset does not track removals, so the change cannot tell us how much the active catalogue grew or shrank. The charts flag 2021 because it may cover only part of the year.
+Additions fell **6.8%** from 2019 to 2020. This describes the titles present in the snapshot. The dataset does not track removals, so the change cannot tell us how much the active catalogue grew or shrank. Treat 2021 as a potentially incomplete year.
 
 ## What stands out in the metadata?
 
@@ -48,25 +47,20 @@ To investigate demand in India, the next step would be to compare viewing hours 
 
 ## How the analysis works
 
-1. **Check the records.** The title-level workflow removes exact duplicate rows, checks for unique IDs and normalises whitespace. It flags unexpected date formats before calculating annual counts.
-2. **Keep the dates separate.** Group by `release_year` for releases and use `date_added` for catalogue additions. The 10 undated titles still count in the format breakdown.
-3. **Count labels carefully.** Split country and genre fields, remove repeated labels within each title and rank the results. A title can appear in more than one category.
-4. **Validate the results.** Check that movies and TV shows add up to all titles, and that dated plus undated records reconcile to the same total.
+1. **Prepare the data.** Check missing values and duplicates, trim text fields and convert `date_added` to a date. Keep undated titles in the format breakdown.
+2. **Compare timelines.** Group titles by release year and separately by the year and month they joined Netflix.
+3. **Count labels.** Split genre and country lists into individual entries before counting them. A co-production can appear under multiple countries.
+4. **Visualise the results.** Use pandas, NumPy, Matplotlib and Seaborn to explore title formats, ratings, running times and catalogue trends.
 
-## Run the summary notebook
+## Run the notebook
 
-The [notebook](analysis.ipynb) includes saved outputs and the summary counts used to calculate the percentages and draw the charts. You can view the results online without installing anything.
+[Open Ashvin_Kumar_Netflix.ipynb](Ashvin_Kumar_Netflix.ipynb) to view the saved charts and results online.
 
-To run locally, download the notebook, open a terminal in its folder and run:
+To run the code locally, save the notebook and `netflix_titles.csv` in the same folder. The CSV is not included in this repository. Open a terminal in that folder and run:
 
 ```bash
 python -m pip install notebook pandas numpy matplotlib seaborn
-jupyter notebook analysis.ipynb
+jupyter notebook Ashvin_Kumar_Netflix.ipynb
 ```
 
-Choose **Run All**. The notebook prints the input it uses:
-
-- **Included summary counts** — reproduces the published charts and calculations without a separate download. These counts do not contain individual title records.
-- **Title-level CSV** — place `netflix_titles.csv` beside the notebook before running to calculate the tables from individual records. The CSV is not bundled. It needs `show_id`, `type`, `date_added`, `release_year`, `listed_in`, `country` and `rating`. Use dates such as `September 9, 2021`.
-
-The written findings refer to the 8,807-title snapshot. A different CSV may produce different results.
+Select **Run All** to execute the cells in order. The written findings refer to the 8,807-title snapshot. Results may differ with another CSV.
