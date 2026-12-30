@@ -1,6 +1,9 @@
 # Netflix catalogue analysis
 
-**[Open the analysis notebook](analysis.ipynb)** · Ashvin Kumar · Python and Jupyter
+Ashvin Kumar · Python and Jupyter
+
+- **[Explore the full Python project](Ashvin_Kumar_Netflix.ipynb)** — title-level data cleaning, charts and recommendations. The saved results are visible online. To rerun this notebook, place `netflix_titles.csv` in the working directory.
+- **[Compare release years and catalogue additions](analysis.ipynb)** — a shorter analysis with built-in summary counts. This notebook runs without the CSV.
 
 **2018 was the most common release year, but Netflix added the most titles in 2019.** These figures answer different questions. A film released in 2018 and added to Netflix in 2019 appears in both counts. The [side-by-side charts](analysis.ipynb) show how the two timelines differ across the same six years.
 
@@ -50,7 +53,7 @@ To investigate demand in India, the next step would be to compare viewing hours 
 3. **Count labels carefully.** Split country and genre fields, remove repeated labels within each title and rank the results. A title can appear in more than one category.
 4. **Validate the results.** Check that movies and TV shows add up to all titles, and that dated plus undated records reconcile to the same total.
 
-## Run the notebook
+## Run the summary notebook
 
 The [notebook](analysis.ipynb) includes saved outputs and the summary counts used to calculate the percentages and draw the charts. You can view the results online without installing anything.
 
