@@ -2,7 +2,7 @@
 
 Ashvin Kumar · Python and Jupyter
 
-- **[Explore the full Python project](Ashvin_Kumar_Netflix.ipynb)** — title-level data cleaning, charts and recommendations. The saved results are visible online. To rerun this notebook, place `netflix_titles.csv` in the working directory.
+**[Open the analysis notebook](Ashvin_Kumar_Netflix.ipynb)** · [Download the dataset on Kaggle](https://www.kaggle.com/datasets/shivamb/netflix-shows)
 
 **2018 was the most common release year, but Netflix added the most titles in 2019.** These figures answer different questions. A film released in 2018 and added to Netflix in 2019 appears in both counts. The [notebook](Ashvin_Kumar_Netflix.ipynb) examines release years and catalogue additions separately.
 
@@ -20,7 +20,7 @@ There were **2.29 movies for every TV show**. Each series counts as one title, e
 
 ## When did titles join Netflix?
 
-Of the 8,797 titles with a recorded addition date, **5,544 (63.0%)** joined between 2018 and 2020.
+Of the **8,797 titles with a valid addition date**, 5,544 (63.0%) joined between 2018 and 2020. July had the most additions across all years (827), followed by December (813).
 
 | Year | Titles added | Change from previous year |
 | :--- | ---: | ---: |
@@ -29,7 +29,13 @@ Of the 8,797 titles with a recorded addition date, **5,544 (63.0%)** joined betw
 | 2019 | 2,016 | +367 |
 | 2020 | 1,879 | −137 |
 
-Additions fell **6.8%** from 2019 to 2020. This describes the titles present in the snapshot. The dataset does not track removals, so the change cannot tell us how much the active catalogue grew or shrank. Treat 2021 as a potentially incomplete year.
+Additions fell **6.8%** from 2019 to 2020. This describes the titles present in the snapshot. The dataset does not track removals, so the change cannot tell us how much the active catalogue grew or shrank. The last recorded date is 25 September 2021, so 2021 is a partial year.
+
+### How 88 dates were recovered
+
+The CSV contains 8,807 titles. Ten have no addition date, and 88 TV shows have a space before the month name. With a strict date format, the parser reads **8,709** dates before trimming and **8,797** afterwards. For example, July rises from 819 to 827 additions after trimming. The notebook checks the difference month by month.
+
+All date charts and trend summaries use the cleaned dates. The ten undated titles still count in the overall breakdown of movies and TV shows.
 
 ## What stands out in the metadata?
 
@@ -56,7 +62,9 @@ To investigate demand in India, the next step would be to compare viewing hours 
 
 [Open Ashvin_Kumar_Netflix.ipynb](Ashvin_Kumar_Netflix.ipynb) to view the saved charts and results online.
 
-To run the code locally, save the notebook and `netflix_titles.csv` in the same folder. The CSV is not included in this repository. Open a terminal in that folder and run:
+1. Download [Netflix Movies and TV Shows](https://www.kaggle.com/datasets/shivamb/netflix-shows) from Kaggle. The results here use the September 2021 snapshot with 8,807 rows and 12 columns.
+2. Extract `netflix_titles.csv` from the ZIP and save it beside `Ashvin_Kumar_Netflix.ipynb`. The CSV is not bundled in this repository.
+3. Open a terminal in that folder and run:
 
 ```bash
 python -m pip install notebook pandas numpy matplotlib seaborn
